@@ -1,0 +1,6 @@
+*.o
+polyflux
+test_tads
+html/
+latex/
+*.svg
