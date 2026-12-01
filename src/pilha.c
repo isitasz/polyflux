@@ -8,7 +8,9 @@ struct pilha {
 };
 
 
+
 Pilha *pilha_criar(size_t capacidade_inicial){
+
 	if (capacidade_inicial == 0) capacidade_inicial = 4;
 	
 	Pilha *p = malloc(sizeof(Pilha));
@@ -24,7 +26,9 @@ return p;
 }
 
 
+
 void pilha_destruir(Pilha *p, void (*libera_dado)(void*)){
+
 	if (p == NULL) return;
 
 	if (libera_dado != NULL){
@@ -38,7 +42,9 @@ void pilha_destruir(Pilha *p, void (*libera_dado)(void*)){
 }
 
 
+
 int pilha_push(Pilha *p, void *dado){
+
 	if (p == NULL) return 0;
 
 	if (p->tamanho == p->capacidade){
@@ -61,11 +67,39 @@ return 1;
 }
 
 
+
 void* pilha_pop(Pilha *p){
+
 	if (p == NULL || p->tamanho == 0) return NULL;
 
 	p->tamanho--;
-	
 
 return p->dados[p->tamanho];
+}
+
+
+
+void *pilha_top(const Pilha *p){
+
+	if (p == NULL || p->tamanho == 0) return NULL;
+
+return p->dados[p->tamanho-1];
+}
+
+
+
+int pilha_vazia(const Pilha *p){
+
+	if (p == NULL || p->tamanho == 0) return 1;
+
+return 0;
+}
+
+
+
+size_t pilha_tamanho(const Pilha *p){
+
+	if (p == NULL) return 0;
+
+return p->tamanho;
 }
